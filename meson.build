@@ -1,7 +1,7 @@
 project(
     'pystring',
     'cpp',
-    version: files('VERSION'),
+    version: files('VERSION.txt'),
     license: 'BSD-3-Clause',
     license_files: 'LICENSE',
     meson_version: '>=1.4',

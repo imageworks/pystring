@@ -1,11 +1,11 @@
 cmake_minimum_required(VERSION 3.10)
 
-# Read the version from the shared VERSION file to stay consistent across
+# Read the version from the shared VERSION.txt file to stay consistent across
 # Make, CMake, and Meson.
-file(READ "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" PYSTRING_VERSION)
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/VERSION.txt" PYSTRING_VERSION)
 string(STRIP "${PYSTRING_VERSION}" PYSTRING_VERSION)
-# Ensure CMake reconfigures if the VERSION file changes.
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION")
+# Ensure CMake reconfigures if the VERSION.txt file changes.
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION.txt")
 
 project(pystring LANGUAGES CXX VERSION "${PYSTRING_VERSION}")
 

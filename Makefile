@@ -5,9 +5,9 @@ LIBDIR ?= ${PREFIX}/lib
 CXX ?= g++
 CXXFLAGS ?= -g -O3 -Wall -Wextra -Wshadow -Wconversion -Wcast-qual -Wformat=2
 
-# Read the version from the shared VERSION file to stay consistent across
+# Read the version from the shared VERSION.txt file to stay consistent across
 # Make, CMake, and Meson.
-VERSION := $(strip $(shell cat VERSION))
+VERSION := $(strip $(shell cat VERSION.txt))
 VER_MAJOR := $(word 1,$(subst ., ,$(VERSION)))
 VER_MINOR := $(word 2,$(subst ., ,$(VERSION)))
 VER_PATCH := $(word 3,$(subst ., ,$(VERSION)))
@@ -21,7 +21,7 @@ all: libpystring.la
 pystring.lo: pystring.h pystring.cpp
 	$(LIBTOOL) --mode=compile --tag=CXX $(CXX) $(CXXFLAGS) -c pystring.cpp
 
-libpystring.la: pystring.lo VERSION
+libpystring.la: pystring.lo VERSION.txt
 	$(LIBTOOL) --mode=link --tag=CXX $(CXX) -o $@ $< -rpath $(LIBDIR) -version-info $(LT_VERSION)
 
 install: libpystring.la
