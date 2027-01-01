@@ -1,10 +1,10 @@
 project(
     'pystring',
     'cpp',
-    version: '1.2.0',
+    version: files('VERSION.txt'),
     license: 'BSD-3-Clause',
     license_files: 'LICENSE',
-    meson_version: '>=1.3',
+    meson_version: '>=1.4',
     default_options: ['cpp_std=c++17,c++11', 'warning_level=3'],
 )
 
